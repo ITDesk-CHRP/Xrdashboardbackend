@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "CustomFont";
+  src: url("./assets/Arial Rounded MT Bold/arialroundedmtbold.ttf")
+    format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}

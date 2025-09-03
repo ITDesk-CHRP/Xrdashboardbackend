@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="MongoDB.Driver" Version="2.24.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Vrms.Common.Entity\Vrms.Common.Entity.csproj" />
+      <ProjectReference Include="..\Vrms.Common.Error\Vrms.Common.Error.csproj" />
+      <ProjectReference Include="..\Vrms.Common.Models\Vrms.Common.Models.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Remove="Entities\DepartmentEntity.cs" />
+      <Compile Remove="Entities\DataSyncEntity.cs" />
+      <Compile Remove="Entities\DesignationEntity.cs" />
+      <Compile Remove="Entities\EventEntity.cs" />
+      <Compile Remove="Entities\SystemConfig.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Entities\" />
+    </ItemGroup>
+
+</Project>

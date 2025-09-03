@@ -1,0 +1,49 @@
+﻿using AutoMapper;
+using MediatR;
+using Vrms.Common.Error.Result;
+using Vrms.Customer.Application.Interface;
+using Vrms.Customer.Domain.Interface;
+using Vrms.Customer.Domain.Interface.master;
+using Vrms.Customer.Domain.Models.master;
+
+namespace Vrms.Customer.Application.Features.Master.Department.Query.Table;
+
+public class TableDepartmentQuery : IRequest<Result>
+{
+    public string? SearchColumn { get; init; }
+    public string? SearchValue { get; init; }
+    public string? SortColumn { get; init; }
+    public string? SortOrder { get; init; }
+    public string? Fields { get; init; }
+    public int PageNumber { get; init; } = 1;
+    public int PageSize { get; init; } = 10;
+
+    internal class TableDepartmentQueryHandler(
+        IDepartmentRepository departmentRepository,
+        IMapper mapper,
+        IHub sentryHub,
+        IMongoDbSessionService mongoDbSessionService,
+        ISystemSessionService systemSessionService
+    )
+        : IRequestHandler<TableDepartmentQuery, Result>
+    {
+        private readonly IMapper _mapper = mapper;
+
+        public Task<Result> Handle(TableDepartmentQuery request, CancellationToken cancellationToken)
+        {
+            var tableDepartmentRequest = new TableDepartmentRequest
+            {
+                SearchValue = request.SearchValue,
+                SearchColumn = request.SearchColumn,
+                SortColumn = request.SortColumn,
+                SortOrder = request.SortOrder,
+                Fields = request.Fields,
+                PageNumber = request.PageNumber,
+                PageSize = request.PageSize
+            };
+            var result =
+                departmentRepository.TableDetail(tableDepartmentRequest, cancellationToken);
+            return result;
+        }
+    }
+}

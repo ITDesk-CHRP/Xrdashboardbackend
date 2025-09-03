@@ -1,0 +1,6 @@
+@Vrms.GlobalData.Api_HostAddress = http://localhost:5105
+
+GET {{Vrms.GlobalData.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

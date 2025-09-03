@@ -1,0 +1,140 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@import "./fonts.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Event styles */
+.fc-h-event .fc-event-main {
+  @apply bg-primary-500 text-white border-none rounded-lg;
+
+  /* Dark mode */
+  @apply dark:bg-primary-700 dark:text-white;
+}
+
+/* General font styles */
+html,
+body {
+  @apply transition-all duration-300;
+}
+
+/* Swiper background */
+.swiper-bg {
+  background: #18163ac4;
+
+  /* Dark mode */
+  @apply dark:bg-gray-900;
+}
+
+/* FullCalendar buttons */
+.fc-button {
+  border: none !important;
+  background-color: theme("colors.primary.600") !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+
+  /* Dark mode */
+  @apply dark:bg-primary-800 dark:text-white dark:border-gray-700;
+}
+
+/* Active button styles */
+.fc-button-active {
+  background-color: theme("colors.primary.400") !important;
+  color: #fff;
+  /* Dark mode */
+  @apply dark:bg-primary-600 text-white !important;
+}
+
+/* Calendar toolbar title */
+.fc-toolbar-chunk .fc-toolbar-title {
+  font-size: 1.75rem !important;
+
+  /* Dark mode */
+  @apply dark:text-white;
+}
+
+/* Background for day grid */
+.fc-daygrid-bg-harness {
+  background-color: theme("colors.primary.600") !important;
+  color: white !important;
+
+  /* Dark mode */
+  @apply dark:bg-primary-800 dark:text-white;
+}
+
+/* Day number styles */
+.fc-daygrid-day-number {
+  font-size: 13px;
+
+  /* Dark mode */
+  @apply dark:text-gray-300;
+}
+
+.fc-daygrid-day-frame {
+  overflow: hidden !important;
+}
+
+.react-date-picker {
+  margin: 0 !important;
+  position: relative !important;
+
+  /* Dark mode support */
+  @apply border-gray-500 border-2 rounded-lg dark:border-gray-700 dark:bg-gray-800 dark:text-white;
+}
+
+.react-date-picker__wrapper {
+  border: 0px !important;
+  outline: 0 !important;
+  position: relative !important;
+
+  /* Dark mode */
+  @apply dark:bg-gray-800 dark:text-white;
+}
+
+.react-date-picker__calendar-button {
+  right: 0.5rem !important;
+}
+
+.react-date-picker__clear-button {
+  right: 2.5rem !important;
+}
+
+.react-calendar__tile--now {
+  background-color: theme("backgroundColor.primary.500") !important;
+  color: #fff;
+
+  /* Dark mode */
+  @apply dark:bg-primary-700 dark:text-white;
+}
+
+.react-calendar {
+  /* Dark mode */
+  @apply dark:bg-gray-800 dark:border-gray-700 dark:text-white;
+}
+
+.react-calendar__navigation {
+  /* Dark mode */
+  @apply dark:bg-gray-800 dark:text-white;
+}
+
+.react-calendar__month-view__days__day {
+  /* Dark mode */
+  @apply dark:bg-gray-900 dark:text-white;
+}
+
+.react-calendar__tile {
+  @apply dark:bg-gray-800;
+}
+
+.react-calendar__tile:disabled {
+  /* Dark mode */
+  @apply dark:bg-gray-700 dark:focus:bg-gray-700 dark:text-white;
+}
+
+.hideScrollbar::-webkit-scrollbar {
+  display: none;
+}

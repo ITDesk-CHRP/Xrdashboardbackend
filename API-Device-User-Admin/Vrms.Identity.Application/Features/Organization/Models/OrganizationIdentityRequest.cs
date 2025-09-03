@@ -1,0 +1,1 @@
+namespace Avinyacrm.Identity.Application.Features.Organization.Models;
